@@ -1,9 +1,9 @@
 {
-  "id": "./",
+  "id": "/GriffeyVault/pwa-dev/",
   "name": "The Griffey Vault DEV",
   "short_name": "Vault DEV",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/GriffeyVault/pwa-dev/",
+  "scope": "/GriffeyVault/pwa-dev/",
   "display": "standalone",
   "background_color": "#0C2C56",
   "theme_color": "#0C2C56",

@@ -1,9 +1,9 @@
 {
-  "id": "./",
+  "id": "/GriffeyVault/",
   "name": "The Griffey Vault",
   "short_name": "Griffey Vault",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/GriffeyVault/",
+  "scope": "/GriffeyVault/",
   "display": "standalone",
   "background_color": "#0C2C56",
   "theme_color": "#0C2C56",

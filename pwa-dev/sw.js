@@ -1,4 +1,4 @@
-const VERSION='1.9.1.2', PREFIX='griffey-pwa-dev-', CACHE=PREFIX+VERSION;
+const VERSION='1.9.1.3', PREFIX='griffey-pwa-dev-', CACHE=PREFIX+VERSION;
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./favicon.png'];
 const urls=FILES.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(urls.map(u=>new Request(u,{cache:'reload'})));const html=await (await c.match(urls[0])).text();if(!html.includes('class="version">v'+VERSION+'</p>'))throw Error('Deployment version mismatch');}catch(err){await caches.delete(CACHE);throw err;}})()));

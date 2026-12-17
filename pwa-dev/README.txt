@@ -1,11 +1,11 @@
-The Griffey Vault DEV 1.9.3.5 — Step 169 table corrections
-Baseline: v1.9.3.4. Production remains unchanged.
+The Griffey Vault DEV 1.9.4 — Step 170 persistent offline image preparation
+Baseline: accepted DEV v1.9.3.5. Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.
 Permanent manifest identity: /GriffeyVault/pwa-dev/
-Use Application Management to install the controlled update and verify v1.9.3.5.
+Use Application Management to install the controlled update and verify v1.9.4.
 Home retains all existing navigation and functionality. Away is a separate read-only Cards workspace with Acquisition Targets, Wishlist, Unowned Cards and Ownership Lookup, consolidated exact card identities, independent grading variations, quantities by location, unit estimates and target prices, search, filters, sorting and image detail viewing.
 Home/Away choice is stored per device. Existing data and association keys are unchanged. Unowned cards are determined by the total quantity for the exact identity, not by one zero-quantity duplicate row. Where multiple unit estimates differ, the estimate is shown as a range.
-Away uses cached collection data and existing on-demand session thumbnail caching. Persistent offline imagery, preparation scopes and cache management are planned for v1.9.4. No persistent offline-ready claim is made in this release.
+Away uses cached collection data and a separate persistent, device-local image store. Prepare images in Home > Data Management > Collectible Image Management before going offline.
 Return Home to synchronize or manage data. No Excel or Google Drive file changes, data reset or migration are needed.
 
 CSM-UX01: Ownership labels now use Unowned throughout Home and Away, including Analytics exports and Valuation review categories. Internal keys and actual missing-record/file warnings remain unchanged. Away ownership searches distinguish Owned from Unowned; legacy missing searches remain accepted.
@@ -18,3 +18,9 @@ CSM-UX05: Desktop Home navigation retains the six text tabs. Phone-width layouts
 CSM-UX06: In Home, an empty heart adds an eligible unowned collectible and a filled active Wishlist heart removes it. A plain Wishlisted entry can be removed immediately; assigned priorities, status beyond Wishlisted, notes, prices, seller or listing URL require confirmation. History is never removed by a heart. Hearts, detail facts and edit controls update only after verified Drive writes; conflict, authorization, read-only Away and offline protections remain. Bulk additions and existing Wishlist bulk removal are unchanged.
 
 CSM-DEF01/02: Acquisitions priced target table and related Analytics detail tables have matching Wishlist and Research headers. Cards list rendering again mounts a synchronized upper horizontal scrollbar when the table overflows, including after filters, sorting, pagination, thumbnails and Wishlist updates. Shared scrollbar measurement matches the actual table viewport and handles resize observer replacement safely. No changes to collection data or Drive operations.
+
+CSM-UX07: Away search uses the label Find collectible and an explicit nonpayment field name, search input mode, disabled autocomplete, autocorrect, capitalization and spellchecking. iOS may override autocomplete hints; confirm on the physical iPhone.
+
+Step 170: Default preparation scopes are Acquisition Targets and Wishlist; Unowned Cards and Entire Cards catalog are also selectable. Thumbnails are the default, with an option to include full-size files. Overlapping scopes and shared reference files are deduplicated by Drive media ID. Readiness is based on actual locally cached files, not just image associations; cards without images are shown separately. Away displays thumbnail readiness for the active view. The 100 MB logical image limit includes a 12 MB recent-image allocation; prepared files are not evicted for recent viewing. Preparation retains prior prepared files, removes obsolete media IDs on refresh, reuses existing files, and supports cancellation. Clear offline images removes device-local images only. Update installation, switching into Away and consolidated refresh are blocked during preparation. Browser storage persistence is requested where supported but browser or OS storage eviction cannot be prevented. Each device must prepare its own local images. No storage, service worker identity, Google Drive metadata or Excel changes are required.
+
+Validation: JavaScript parsed successfully and simulated tests covered scope union, shared image IDs, readiness, cap, eviction protection, stale media cleanup, cache reload/isolation, removal and fallback wiring. Real Windows/Edge, Safari/iPhone, Google Drive and service-worker update validation remain required.

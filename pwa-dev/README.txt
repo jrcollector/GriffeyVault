@@ -1,8 +1,8 @@
-The Griffey Vault DEV 1.9.5 — Step 173 bulk image import
-Baseline: accepted DEV v1.9.4. Production remains unchanged.
+The Griffey Vault DEV 1.9.5.1 — Step 173.4 startup correction
+Baseline: v1.9.5 with accepted v1.9.4 preceding. Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.
 Permanent manifest identity: /GriffeyVault/pwa-dev/
-Use Application Management to install the controlled update and verify v1.9.5.
+Use Application Management to install the controlled update and verify v1.9.5.1.
 Home retains all existing navigation and functionality. Away is a separate read-only Cards workspace with Acquisition Targets, Wishlist, Unowned Cards and Ownership Lookup, consolidated exact card identities, independent grading variations, quantities by location, unit estimates and target prices, search, filters, sorting and image detail viewing.
 Home/Away choice is stored per device. Existing data and association keys are unchanged. Unowned cards are determined by the total quantity for the exact identity, not by one zero-quantity duplicate row. Where multiple unit estimates differ, the estimate is shown as a range.
 Away uses cached collection data and a separate persistent, device-local image store. Prepare images in Home > Data Management > Collectible Image Management before going offline.
@@ -36,3 +36,9 @@ Location-specific associations: optional Cards location keys use identity, gradi
 Data protection: Each approved image is optimized using established limits, uploaded as full and thumbnail, appended to image metadata, and verified before the next. Stale metadata blocks writes; on unverified/conflict, close the batch, refresh metadata and re-open it to retry. Cancellation finishes an in-flight commit, retains verified images, and leaves the remaining local rows available for retry. Original media may remain unassociated in Drive if interrupted mid-upload (same recovery convention as individual uploads); metadata and existing associations are never deleted. Pending input is in memory only; keep the app open to retry, and download the results CSV before closing/reloading. Clear batch discards only local staging. Pending batches block app installation; mobile controls are hidden, ordinary image management and synchronization are unchanged.
 
 Validation: syntax checks and simulated tests passed platform detection, exact filename matching, ambiguous variants, grading/location matching, SLU product matching, quoted CSV parsing, duplicate mapping rejection, source/optimized fingerprint duplicate detection, capacity, append preserving primary, cancellation before upload and stale metadata checks. Live Windows UI, actual Drive uploads, iPhone synchronization and deferred CSM-T01–CSM-T03 remain for device validation.
+
+Step 173.4 corrective release (IMG-DEF04): v1.9.5 initialized the refresh status UI before the newly referenced image-operation busy flag was declared, causing a ReferenceError and stopping the remainder of startup. v1.9.5.1 initializes the flag before any UI draws. No existing data, schema, image keys, cache identities, branding or import workflows are changed.
+
+Recovery from the broken release: v1.9.5.1's service worker installs and verifies its new shell, and permits one-time automatic activation only when an active worker has the sole previous DEV shell cache for v1.9.5. This is necessary because the broken script never initialized update controls. All other starting versions retain ordinary controlled update behavior. Browser worker discovery/activation can require reconnecting and closing/reopening all DEV windows or tabs. Do not clear browser/site data, remove the installed app, unregister service workers or disconnect Google Drive. Production is not affected.
+
+Validation: full script execution in a mocked DOM reproduces the v1.9.5 startup ReferenceError; v1.9.5.1 completes initialization with online and offline Windows/iPhone user agents. Refresh and offline preparation controls initialize; bulk workspace is visible on Windows only. Simulated service-worker install tests confirm scoped recovery, normal update protection and invalid-shell rejection. Physical device and real Drive verification remain outstanding.

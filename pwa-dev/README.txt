@@ -1,8 +1,8 @@
-The Griffey Vault DEV 1.9.6.1 — Serial-number integration
-Baseline: accepted DEV v1.9.6. Production remains unchanged.
+The Griffey Vault DEV 1.9.6.2 — Away navigation refinement
+Baseline: DEV v1.9.6.1 (deployment/serial-image diagnostic passed). Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.
 Permanent manifest identity: /GriffeyVault/pwa-dev/
-Use Application Management to install the controlled update and verify v1.9.6.1.
+Use Application Management to install the controlled update and verify v1.9.6.2.
 Home retains all existing navigation and functionality. Away is a separate read-only Cards workspace with Acquisition Targets, Wishlist, Unowned Cards and Ownership Lookup, consolidated exact card identities, independent grading variations, quantities by location, unit estimates and target prices, search, filters, sorting and image detail viewing.
 Home/Away choice is stored per device. Existing data and association keys are unchanged. Unowned cards are determined by the total quantity for the exact identity, not by one zero-quantity duplicate row. Where multiple unit estimates differ, the estimate is shown as a range.
 Away uses cached collection data and a separate persistent, device-local image store. Prepare images in Home > Data Management > Collectible Image Management before going offline.
@@ -71,3 +71,6 @@ Step 174.7C — 8/25 integration:
 - Manage images offers Specific serial for a physically identified serial (including any valid explicit numbered copy), stable across grading and storage location. Serial number close-up requires a Specific serial association. Existing generic, grade and location associations are unchanged; gallery, details and offline preparation resolve the matching serial only. Individual image management handles serial associations; bulk import retains the existing shared/record mapping modes. A /25 Note without a confirmed copy cannot receive a specific-serial association.
 - Comparable sales accept an optional manually verified copy/run. Research continues using /print-run by default; exact-copy evidence has its own included-count and median without replacing the overall median or applying an automatic premium. No Excel edits, new services, automatic image scraping, or production changes.
 - Validation: JS syntax check, mocked full app startup for Windows/iPhone online and offline, synthetic exact ownership/incorrect-copy/reversal checks, new/legacy Wishlist schema validation, serial image key/coverage isolation, Away filtering and exact goal rendering, comparable-sales validation and general median passed. Physical browser testing and live Google Drive integration remain unverified because local Chromium was unavailable.
+
+
+SN-UX01.1–01.4: Remove the redundant standalone Away heading and its top navigation margin. Four existing Away views, active icon, accessible workspace and navigation labels, desktop/mobile breakpoints, collectible detail dialog headings, 8/25 filter, and all data operations remain unchanged. Specific serial image association was confirmed by the user in collectible details; no image management change. Production remains v1.8.8.

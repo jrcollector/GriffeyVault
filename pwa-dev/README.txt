@@ -1,8 +1,8 @@
-The Griffey Vault DEV 1.9.6.2 — Away navigation refinement
-Baseline: DEV v1.9.6.1 (deployment/serial-image diagnostic passed). Production remains unchanged.
+The Griffey Vault DEV 1.9.6.3 — Compact collectible details and Away filter alignment
+Baseline: accepted DEV v1.9.6.2. Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.
 Permanent manifest identity: /GriffeyVault/pwa-dev/
-Use Application Management to install the controlled update and verify v1.9.6.2.
+Use Application Management to install the controlled update and verify v1.9.6.3.
 Home retains all existing navigation and functionality. Away is a separate read-only Cards workspace with Acquisition Targets, Wishlist, Unowned Cards and Ownership Lookup, consolidated exact card identities, independent grading variations, quantities by location, unit estimates and target prices, search, filters, sorting and image detail viewing.
 Home/Away choice is stored per device. Existing data and association keys are unchanged. Unowned cards are determined by the total quantity for the exact identity, not by one zero-quantity duplicate row. Where multiple unit estimates differ, the estimate is shown as a range.
 Away uses cached collection data and a separate persistent, device-local image store. Prepare images in Home > Data Management > Collectible Image Management before going offline.
@@ -74,3 +74,6 @@ Step 174.7C — 8/25 integration:
 
 
 SN-UX01.1–01.4: Remove the redundant standalone Away heading and its top navigation margin. Four existing Away views, active icon, accessible workspace and navigation labels, desktop/mobile breakpoints, collectible detail dialog headings, 8/25 filter, and all data operations remain unchanged. Specific serial image association was confirmed by the user in collectible details; no image management change. Production remains v1.8.8.
+
+
+SN-UX02.1–02.8: Compact collectible detail heading, ownership and serial/birthday indicators; pure numbering notes removed from summary only, meaningful original notes preserved; grade, quantity, location, acquisition and value remain accessible. One owned copy displays one summary estimate; multiple copies retain unit and total values. Full original detail fields remain in the collapsed Full record details section. Routine Wishlist synchronization success is suppressed only in this dialog, with action state and errors retained. Images, serial/record identity associations, links, Wishlist and Valuation operations are unchanged. SN-UX03.1–03.4: left-aligned inline Away 8/25 checkbox with clickable label and existing filter behavior, mobile and desktop CSS. Production unchanged.

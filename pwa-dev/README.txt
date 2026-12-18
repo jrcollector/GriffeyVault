@@ -1,8 +1,8 @@
-The Griffey Vault DEV 1.9.5.2 — bulk import usability enhancements
-Baseline: accepted DEV v1.9.5.1. Production remains unchanged.
+The Griffey Vault DEV 1.9.5.3 — CSV export association selector
+Baseline: DEV v1.9.5.2. Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.
 Permanent manifest identity: /GriffeyVault/pwa-dev/
-Use Application Management to install the controlled update and verify v1.9.5.2.
+Use Application Management to install the controlled update and verify v1.9.5.3.
 Home retains all existing navigation and functionality. Away is a separate read-only Cards workspace with Acquisition Targets, Wishlist, Unowned Cards and Ownership Lookup, consolidated exact card identities, independent grading variations, quantities by location, unit estimates and target prices, search, filters, sorting and image detail viewing.
 Home/Away choice is stored per device. Existing data and association keys are unchanged. Unowned cards are determined by the total quantity for the exact identity, not by one zero-quantity duplicate row. Where multiple unit estimates differ, the estimate is shown as a range.
 Away uses cached collection data and a separate persistent, device-local image store. Prepare images in Home > Data Management > Collectible Image Management before going offline.
@@ -50,3 +50,5 @@ IMG-UX05: In Bulk Image Import, choose a CSV export scope (Blank template, Acqui
 IMG-UX06: Refresh image metadata is now available inside the Windows bulk importer. Reads and validates the existing connected image metadata only; never creates, replaces or uploads metadata during recovery. Pending files, assignments and eligible approvals are retained. Unverified rows are checked against fresh metadata by fingerprint; verified duplicates are skipped and missing files may be retried after review. Newly ineligible approvals are disabled; users explicitly select Import approved images again. If authorization has expired, close the dialog for the existing authorization process and reopen the retained batch. Failed recovery preserves cached metadata and blocks writes. Import completion separately counts imported/skipped/failed images and includes the actual error. Normal Google Drive protections remain unchanged.
 
 Validation: syntax checks, full-script mocked startup online/offline for Windows and iPhone, and simulated CSV mismatch, scoped export, blank-row filtering, exact key round-trip, numberless SLU, conflict recovery, approval preservation and failed-refresh protection all passed. Live Windows browser and Google Drive integration still require user validation.
+
+IMG-UX07: Bulk Image Import offers an Export association selector. Shared reference remains the default and consolidates grading and storage location variations as before. Specific record / location exports one row per existing record association key, including Grading and Location where available, with Association=Record and Source=Reference. All populated scopes honor the selector; the blank template remains header-only. Both SLU options retain the existing figure identity. Specific-record CSV filenames include -record-mapping. Keep Collectible Key unchanged for exact matching; unused filename rows are ignored. Selecting export association does not change staged import rows. No Google Drive data, image keys, storage schemas, service worker identity or production files are modified.

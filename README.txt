@@ -1,9 +1,23 @@
-The Griffey Vault production 1.8.8 — identity remediation
-Upload all ten files to repository ROOT in one commit with the other channel if possible.
-Permanent manifest identity: /GriffeyVault/
-Back up Wishlist and Valuation and retain Google Drive configuration before removing the legacy installation. Do not clear site data.
-After deployment, visit the exact channel URL in a regular browser, install the controlled update or close old windows and reopen online. Verify version 1.8.8 and the corrected manifest before installing the new app.
-Windows: remove only the legacy app registration if necessary, leaving any clear-data option unchecked. Install each channel separately.
-iPhone: install new home screen apps from their exact URLs; verify existing Drive files and data before removing old shortcuts. Configuration may need re-entry.
-Never create replacement Drive files. Production and DEV may share browser storage; caches remain separate. Production scope contains DEV; the more specific DEV worker takes precedence.
-Browser lifecycle may activate waiting workers when all old clients close.
+The Griffey Vault — PRODUCTION 1.10.0
+Step 176.5 — Consolidated release candidate
+Source: accepted DEV v1.9.7.1; previous Production v1.8.8.
+
+DEPLOYMENT
+- Upload these ten files to the repository ROOT in a single commit, replacing only the ten root release files. Do not upload into, delete, or modify pwa-dev/.
+- Permanent installed Production manifest ID, start URL, and scope remain /GriffeyVault/. The DEV identity remains /GriffeyVault/pwa-dev/. No reinstall or site storage reset is required for existing corrected installs.
+- Production cache prefix remains griffey-pwa-prod-. DEV cache remains untouched. Production's controlled worker excludes nested DEV windows from its Production client count.
+- Retain backups of the Excel workbook, Wishlist, valuation, image metadata and media. Keep existing Google Drive configuration and file IDs. Do not create replacement files or restore backups unless a verified recovery requires it. Origin-level browser storage may be shared between channels; close other windows and avoid simultaneous data writes.
+- Open existing Windows Production installation online; Home > Data Management > Application Management > Check for Updates > Install Update. Verify version 1.10.0 and four-source refresh using existing data. Then install and validate the iPhone Production update. If a worker is still downloading, retry after it installs. Do not clear browser/site data. DEV should remain v1.9.7.1.
+- If Production cannot update or validate, stop and report the issue. The retained v1.8.8 package is a code rollback source, but older software does not recognize exact-copy Wishlist entries and lacks newer image functions. Avoid Wishlist edits from v1.8.8; do not automatically restore stale data over newer shared Drive files.
+
+RELEASE SCOPE
+- Collectible imagery and galleries, shared/record/location/serial associations, existing imagery preservation.
+- Home/Away read-only shopping workspace, cached collection and offline image preparation.
+- Windows bulk image import and CSV mapping, duplicate detection, verified Drive writes and conflict recovery.
+- Numbering classification, 8/25 collection and exact-copy Wishlist, serial-specific valuation evidence.
+- Simplified Windows reference image acquisition, batch review and import, metadata provenance; Commons remains optional with limited coverage.
+- Compact details, navigation improvements, responsive layouts, and Wishlist management.
+- Accepted DEV logic copied unchanged except Production branding, channel and version strings; existing Production manifest and service worker behavior preserved (version changed only).
+
+VALIDATION
+User-confirmed DEV corrective testing 37/37, acceptance 5/5, pre-release backups 8/8 and final regression 16/16. Production package static and simulated worker validation performed prior to delivery. Live Production installation, synchronization and cross-device validation remain required. Successful automated Commons candidate retrieval remains unverified. No new feature changes, schema migration, live writes or production deployment performed during packaging.

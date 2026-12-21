@@ -1,3 +1,16 @@
+The Griffey Vault DEV — 1.10.0
+Step 177.1 — Development baseline alignment
+Accepted Production baseline: v1.10.0. Previous DEV version: v1.9.7.1.
+Upload all ten files inside pwa-dev/ to the repository pwa-dev/ directory in one commit. Do not modify any root Production files.
+Close the reference research workspace, finish/cancel offline preparation, and complete or clear any pending bulk image batch before the update. Use Application Management > Check for Updates > Install Update. Existing installation identity /GriffeyVault/pwa-dev/, manifest, DEV cache prefix griffey-pwa-dev-, client scope and controlled service worker behavior remain unchanged (version changed only).
+No features, data schemas, connection settings or association keys have changed. Existing Google Drive files, queue, device-local data and images are retained. No reinstall, reset, restore or reconnection is required for existing configured devices.
+Production remains v1.10.0. Equal version numbers do not change the independent channel identity.
+Validation: JS syntax, exact DEV/Production functional parity apart from known branding and channel distinctions, preserved manifest/icons, scoped service worker behavior (simulated), version agreement and ZIP integrity. Physical Windows/iPhone DEV controlled upgrade still requires user validation.
+
+Roadmap review: CSM-T01–T03 remain deferred from Step 170 (interrupted preparation status, cached-image preservation following interruption, and update protection during preparation). Complete only targeted checks not already proven. Previously planned scanning/cropping and complete image backup remain candidate priorities. No automatic Commons retrieval success has been verified; optional and not a blocker.
+
+Historical release notes follow (prior instructions and validation status are historical, not current deployment instructions).
+
 The Griffey Vault DEV 1.9.6.3 — Compact collectible details and Away filter alignment
 Baseline: accepted DEV v1.9.6.2. Production remains unchanged.
 Upload all ten files to pwa-dev/ in one commit; do not overwrite production.

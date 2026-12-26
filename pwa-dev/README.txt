@@ -1,3 +1,10 @@
+The Griffey Vault DEV — 1.10.1.1
+Memorabilia workbook compatibility hotfix
+Deploy all ten files to pwa-dev/ only.
+Accept Product or Brand headers, optional Type, and distinct non-SLU records differentiated by Type and Notes. Starting Lineup association keys and all other functionality remain unchanged. No workbook editing required.
+
+Historical notes below (prior deployment instructions do not apply).
+
 The Griffey Vault DEV — 1.10.1
 Step 179 — Complete Image Backup & Recovery (IBK-01–IBK-10)
 Baseline: accepted DEV/Production v1.10.0. Production remains unchanged.

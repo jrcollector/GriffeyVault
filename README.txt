@@ -1,3 +1,10 @@
+The Griffey Vault PRODUCTION — 1.10.0.1
+Memorabilia workbook compatibility hotfix
+Deploy all ten files to repository root only.
+Accept Product or Brand headers, optional Type, and distinct non-SLU records differentiated by Type and Notes. Starting Lineup association keys and all other functionality remain unchanged. No workbook editing required.
+
+Historical notes below (prior deployment instructions do not apply).
+
 The Griffey Vault — PRODUCTION 1.10.0
 Step 176.5 — Consolidated release candidate
 Source: accepted DEV v1.9.7.1; previous Production v1.8.8.

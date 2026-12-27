@@ -1,3 +1,12 @@
+The Griffey Vault PRODUCTION — v1.10.2.1
+Compact memorabilia layout hotfix
+Upload all ten files to the repository root only in one commit.
+- The Cards dashboard no longer includes the Memorabilia breakdown. The complete breakdown by type is inside the expandable Memorabilia summary. The dedicated Analytics view is unchanged.
+- Search, Clear, type and ownership/gallery navigation stay visible. Additional filters, image coverage, sorting and thumbnail options are in the expandable Filters & images section. Summary and options default collapsed on mobile and expanded on desktop; explicit open preferences persist on the device. The full type breakdown defaults collapsed on both.
+- No changes to collection import, Drive identity, image association or removal behavior, or offline data. Expanded Wishlist remains enabled.
+- Deploy via the normal controlled update. No workbook change, data migration, or backup required for this layout-only change. Existing data and images remain intact by design.
+Historical notes below; prior deployment instructions apply to earlier releases only.
+
 The Griffey Vault — v1.10.2 PRODUCTION
 Expanded Memorabilia release
 Baseline: Production v1.10.0.1; accepted DEV v1.10.2.

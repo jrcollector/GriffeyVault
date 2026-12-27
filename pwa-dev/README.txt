@@ -1,3 +1,19 @@
+The Griffey Vault DEV — v1.10.2
+Expanded Memorabilia
+Baseline: DEV v1.10.1.1. Production remains v1.10.0.1.
+Upload all ten files to repository pwa-dev/ only, in one commit, then apply the controlled update.
+
+- The former SLU navigation is now Memorabilia, including every imported record. Select All, Figures, Publications, Other, or any other Type from the workbook; use the existing ownership, search, interconnected descriptive filters, sorting, gallery, thumbnails, and export controls.
+- Cards and Memorabilia totals remain separate. Dashboard and Analytics include a memorabilia summary by type, owned quantity, estimated owned value, and unvalued records.
+- Actual Excel date-formatted issue numbers are shown in readable month/day/year or month/year form. Raw number values and legacy keys remain unchanged. Refresh All Data once after updating to load formatted dates.
+- The internal SLU storage discriminator, image folders, image association keys, Wishlist keys, and valuation schemas are retained. New unambiguous memorabilia is included in the existing collectible details, image management, bulk image import, reference research, valuation, and Away lookup with offline image preparation. CSV mapping continues accepting the prior internal SLU token and Product/Figure Num columns. Existing 20-item research pilot still prioritizes two Starting Lineup records.
+- If multiple memorabilia rows share Year/Brand/Variety/Num, import and list display remain supported, but image/valuation/Wishlist linkage and offline lookup for those ambiguous identities are withheld until their Variety or Num is distinct. This prevents a wrong link. No workbook changes are made by the app.
+- New non-Starting-Lineup Wishlist additions are intentionally disabled while Production's Wishlist validator still accepts only Starting Lineup records. Existing Wishlist behavior continues; activate the expanded Wishlist write switch when both channels support the updated validator. All additional memorabilia in the last uploaded workbook were owned.
+- Image Backup & Recovery remains present from DEV v1.10.1.1; no change to its recovery behavior.
+- Validation: syntax, XLSX parser and simulated rendering/filter logic tested with the last uploaded workbook and a temporary fixture that distinguishes Crown Keychain and Magnet as described by the user. 7,019 cards, 98 memorabilia, 77 owned records, 87 owned quantity, $1,383 total estimated owned value; date display, legacy keys, category views, ambiguous identity isolation and separate offline scopes passed. Full browser/device and live Google Drive tests not performed in this environment. User's current workbook was not provided after the manual Variety change.
+
+Historical release notes below; prior deployment instructions do not apply to this version.
+
 The Griffey Vault DEV — 1.10.1.1
 Memorabilia workbook compatibility hotfix
 Deploy all ten files to pwa-dev/ only.

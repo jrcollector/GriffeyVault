@@ -1,3 +1,17 @@
+The Griffey Vault — v1.10.2 PRODUCTION
+Expanded Memorabilia release
+Baseline: Production v1.10.0.1; accepted DEV v1.10.2.
+
+Deploy all ten files to the repository ROOT (not pwa-dev/). Keep the existing Production installation and connections; use the normal controlled update. Update Windows and iPhone Production before adding new non-Starting-Lineup Wishlist entries; older Production releases do not accept those entries.
+
+- Promotes the accepted expanded Memorabilia navigation, type filters, ownership views, galleries, dashboard/analytics summaries, readable Excel issue dates, valuation, reference acquisition, bulk image import, and Away lookup/offline preparation.
+- Enables Wishlist additions for all unambiguous unowned memorabilia. DEV v1.10.2 can read these additions using the same validator; its new-item write guard remains disabled until its next update. Existing card and Starting Lineup keys, Google Drive schemas, names, and application identity are preserved.
+- Image Backup & Recovery remains DEV-only, pending completion of recovery testing. The Production metadata backup is unchanged.
+- Refresh All Data after updating to populate readable issue dates and verify the new Memorabilia view. No workbook changes requested.
+- Checked: JavaScript syntax, accepted DEV parser and views matched, new Wishlist entry and acquisition history validated against both updated channels, legacy identity and existing validator compatibility, Production manifest and assets unchanged. Live device deployment and connected Google Drive writes are not verified here.
+
+Historical notes below; prior deployment instructions only describe earlier releases.
+
 The Griffey Vault PRODUCTION — 1.10.0.1
 Memorabilia workbook compatibility hotfix
 Deploy all ten files to repository root only.
